@@ -50,9 +50,9 @@ export default function Header() {
                 </Link>
 
                 <div className="storefront-header__actions">
-                    <Link href="/login" className="storefront-header__login">
+                    <a href="/login" className="storefront-header__login">
                         Login
-                    </Link>
+                    </a>
                     <button
                         type="button"
                         className="storefront-icon-btn"
@@ -95,9 +95,9 @@ export default function Header() {
                                 {item.label}
                             </a>
                         ))}
-                        <Link href="/login" className="storefront-drawer__link" onClick={() => setMenuOpen(false)}>
+                        <a href="/login" className="storefront-drawer__link" onClick={() => setMenuOpen(false)}>
                             Login
-                        </Link>
+                        </a>
                     </nav>
                 </div>
             )}

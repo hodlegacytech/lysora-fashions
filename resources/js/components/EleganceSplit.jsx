@@ -1,4 +1,4 @@
-import elegancePersonal from '../assets/images/editorial/elegance-personal.jpg';
+import elegancePersonal from '../assets/images/editorial/elegance-personal.png';
 
 export default function EleganceSplit() {
     return (

@@ -32,17 +32,11 @@ function FooterColumn({ title, links }) {
         <div className="storefront-footer__col">
             <h2>{title}</h2>
             <div className="storefront-footer__links">
-                {links.map((item) =>
-                    item.href.startsWith('/login') ? (
-                        <Link key={item.label} href={item.href}>
-                            {item.label}
-                        </Link>
-                    ) : (
-                        <a key={item.label} href={item.href}>
-                            {item.label}
-                        </a>
-                    ),
-                )}
+                {links.map((item) => (
+                    <a key={item.label} href={item.href}>
+                        {item.label}
+                    </a>
+                ))}
             </div>
         </div>
     );

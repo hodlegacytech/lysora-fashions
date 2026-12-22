@@ -1,4 +1,4 @@
-import iconicBanner from '../assets/images/editorial/inherently-iconic.jpg';
+import iconicBanner from '../assets/images/editorial/inherently-iconic.png';
 
 export default function IconicBanner() {
     return (

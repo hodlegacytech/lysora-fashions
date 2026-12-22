@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'Admin') }} · Portal</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="{{ asset('css/admin/portal.css') }}?v=6">
+    <link rel="stylesheet" href="{{ asset('css/admin/portal.css') }}?v=9">
 </head>
 <body class="portal-body">
     <canvas id="portal-ai-canvas" class="portal-canvas" aria-hidden="true"></canvas>
@@ -19,15 +19,12 @@
                     class="portal-brand__media"
                     role="img"
                     aria-label="Admin portal"
-                    style="background-image: url('{{ asset('images/portal/ro-plant-login.jpg') }}');"
+                    style="background-image: url('{{ asset('images/portal/lysora-login.jpg') }}');"
                 ></div>
                 <div class="portal-brand__overlay" aria-hidden="true"></div>
                 <div class="portal-brand__scan" aria-hidden="true"></div>
 
                 <a href="{{ url('/') }}" class="portal-logo">
-                    <span class="portal-logo__mark">
-                        <i class="fa-solid fa-droplet"></i>
-                    </span>
                     <span class="portal-logo__text">
                         <strong>{{ config('app.name', 'Admin') }}</strong>
                         <span>Secure portal</span>
@@ -53,7 +50,7 @@
                         Modules
                     </div>
                     <div>
-                        <strong>Aqua</strong>
+                        <strong>Lysora</strong>
                         Theme
                     </div>
                 </div>
@@ -67,7 +64,7 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/admin/portal-ai.js') }}?v=5"></script>
+    <script src="{{ asset('js/admin/portal-ai.js') }}?v=6"></script>
     <script src="{{ asset('js/admin/portal-login.js') }}?v=5"></script>
 </body>
 </html>

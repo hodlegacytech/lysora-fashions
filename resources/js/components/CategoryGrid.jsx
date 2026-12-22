@@ -1,9 +1,9 @@
-import handbags from '../assets/images/categories/handbags.jpg';
-import accessories from '../assets/images/categories/accessories.jpg';
-import formalWear from '../assets/images/categories/formal-wear.jpg';
-import shoes from '../assets/images/categories/shoes.jpg';
-import jewelry from '../assets/images/categories/jewelry.jpg';
-import activewear from '../assets/images/categories/activewear.jpg';
+import handbags from '../assets/images/categories/handbags.png';
+import accessories from '../assets/images/categories/accessories.png';
+import formalWear from '../assets/images/categories/formal-wear.png';
+import shoes from '../assets/images/categories/shoes.png';
+import jewelry from '../assets/images/categories/jewelry.png';
+import activewear from '../assets/images/categories/activewear.png';
 
 const categories = [
     { href: '/#handbags', image: handbags, label: 'Handbags', alt: 'Cream handbag', light: false },

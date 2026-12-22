@@ -1,5 +1,5 @@
-import formalWear from '../assets/images/editorial/formal-wear.jpg';
-import accessories from '../assets/images/editorial/accessories.jpg';
+import formalWear from '../assets/images/editorial/formal-wear.png';
+import accessories from '../assets/images/editorial/accessories.png';
 
 const panels = [
     {

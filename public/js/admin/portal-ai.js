@@ -57,7 +57,7 @@
             height * 0.45,
             Math.max(width, height) * 0.7
         );
-        haze.addColorStop(0, 'rgba(26, 115, 232, 0.06)');
+        haze.addColorStop(0, 'rgba(211, 90, 85, 0.08)');
         haze.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = haze;
         ctx.fillRect(0, 0, width, height);
@@ -94,7 +94,7 @@
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
-                    ctx.strokeStyle = `rgba(26, 115, 232, ${alpha * 0.22})`;
+                    ctx.strokeStyle = `rgba(211, 90, 85, ${alpha * 0.28})`;
                     ctx.lineWidth = 1;
                     ctx.stroke();
 
@@ -107,12 +107,12 @@
             const pulse = 0.55 + Math.sin(a.glow) * 0.45;
             ctx.beginPath();
             ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(18, 89, 196, ${0.35 + pulse * 0.3})`;
+            ctx.fillStyle = `rgba(211, 90, 85, ${0.4 + pulse * 0.35})`;
             ctx.fill();
 
             ctx.beginPath();
             ctx.arc(a.x, a.y, a.r * 3.2, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(14, 165, 233, ${0.04 + pulse * 0.06})`;
+            ctx.fillStyle = `rgba(211, 90, 85, ${0.05 + pulse * 0.07})`;
             ctx.fill();
         }
 
@@ -127,8 +127,8 @@
             const y = p.y + (p.ty - p.y) * p.t;
             ctx.beginPath();
             ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-            ctx.fillStyle = 'rgba(126, 182, 248, 0.95)';
-            ctx.shadowColor = '#1a73e8';
+            ctx.fillStyle = 'rgba(232, 140, 128, 0.95)';
+            ctx.shadowColor = '#d35a55';
             ctx.shadowBlur = 10;
             ctx.fill();
             ctx.shadowBlur = 0;

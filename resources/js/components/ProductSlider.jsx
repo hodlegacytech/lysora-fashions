@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import siennaHandbag from '../assets/images/products/sienna-handbag.jpg';
-import noirEveningDress from '../assets/images/products/noir-evening-dress.jpg';
-import aureliaEarrings from '../assets/images/products/aurelia-earrings.jpg';
-import vivienneHeels from '../assets/images/products/vivienne-heels.jpg';
+import siennaHandbag from '../assets/images/products/sienna-handbag.png';
+import noirEveningDress from '../assets/images/products/noir-evening-dress.png';
+import aureliaEarrings from '../assets/images/products/aurelia-earrings.png';
+import vivienneHeels from '../assets/images/products/vivienne-heels.png';
 
 const defaultProducts = [
     {

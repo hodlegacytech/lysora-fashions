@@ -1,10 +1,10 @@
-import activewear from '../assets/images/gallery/activewear.jpg';
-import sunglasses from '../assets/images/gallery/sunglasses.jpg';
-import goldProfile from '../assets/images/gallery/gold-profile.jpg';
-import bluePortrait from '../assets/images/gallery/blue-portrait.jpg';
-import earring from '../assets/images/gallery/earring.jpg';
-import goldCuff from '../assets/images/gallery/gold-cuff.jpg';
-import whiteDress from '../assets/images/gallery/white-dress.jpg';
+import activewear from '../assets/images/gallery/activewear.png';
+import sunglasses from '../assets/images/gallery/sunglasses.png';
+import goldProfile from '../assets/images/gallery/gold-profile.png';
+import bluePortrait from '../assets/images/gallery/blue-portrait.png';
+import earring from '../assets/images/gallery/earring.png';
+import goldCuff from '../assets/images/gallery/gold-cuff.png';
+import whiteDress from '../assets/images/gallery/white-dress.png';
 
 function InstagramMark() {
     return (

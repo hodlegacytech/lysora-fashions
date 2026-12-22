@@ -7,10 +7,10 @@ import IconicBanner from '../components/IconicBanner';
 import ProductSlider from '../components/ProductSlider';
 import SocialGallery from '../components/SocialGallery';
 import StorefrontLayout from '../layouts/StorefrontLayout';
-import soleneSunglasses from '../assets/images/products/solene-sunglasses.jpg';
-import celesteCuff from '../assets/images/products/celeste-cuff.jpg';
-import museActiveSet from '../assets/images/products/muse-active-set.jpg';
-import valentinaGown from '../assets/images/products/valentina-gown.jpg';
+import soleneSunglasses from '../assets/images/products/solene-sunglasses.png';
+import celesteCuff from '../assets/images/products/celeste-cuff.png';
+import museActiveSet from '../assets/images/products/muse-active-set.png';
+import valentinaGown from '../assets/images/products/valentina-gown.png';
 
 const lookbookProducts = [
     {
