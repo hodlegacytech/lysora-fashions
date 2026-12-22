@@ -17,11 +17,13 @@ const categories = [
 export default function CategoryGrid() {
     return (
         <section className="category-grid" aria-label="Shop by category">
-            {categories.map((category) => (
+            {categories.map((category, index) => (
                 <a
                     key={category.label}
                     className={`category-grid__tile${category.light ? ' category-grid__tile--light' : ''}`}
                     href={category.href}
+                    data-aos="fade-up"
+                    data-aos-delay={index * 100}
                 >
                     <img src={category.image} alt={category.alt} />
                     <span className="category-grid__label">{category.label}</span>

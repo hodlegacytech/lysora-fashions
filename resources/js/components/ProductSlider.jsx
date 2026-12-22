@@ -116,6 +116,12 @@ export default function ProductSlider({ products = defaultProducts, label = 'Fea
                             className={`product-slider__card product-slider__card--${product.tone}`}
                             key={`${product.name}-${slideIndex}`}
                             style={cardWidth ? { flexBasis: `${cardWidth}px`, width: `${cardWidth}px` } : undefined}
+                            {...(slideIndex < products.length
+                                ? {
+                                      'data-aos': 'fade',
+                                      'data-aos-delay': String(slideIndex * 150),
+                                  }
+                                : {})}
                         >
                             <img src={product.image} alt={product.name} />
                             <div className="product-slider__meta">

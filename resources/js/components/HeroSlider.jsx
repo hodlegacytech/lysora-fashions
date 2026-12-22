@@ -173,7 +173,7 @@ export default function HeroSlider() {
                     <div className="hero-slider__shade" aria-hidden="true" />
                     <div className="hero-slider__content">
                         <p className="hero-slider__caption">{slide.caption}</p>
-                        <a href={slide.href} className="hero-slider__cta">
+                        <a href={slide.href} className="hero-slider__cta btn-hover">
                             {slide.cta}
                         </a>
                     </div>

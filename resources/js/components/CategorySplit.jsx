@@ -19,10 +19,16 @@ const panels = [
 export default function CategorySplit() {
     return (
         <section className="category-split" aria-label="Featured categories">
-            {panels.map((panel) => (
-                <a key={panel.label} className="category-split__panel" href={panel.href}>
+            {panels.map((panel, index) => (
+                <a
+                    key={panel.label}
+                    className="category-split__panel"
+                    href={panel.href}
+                    data-aos="fade-up"
+                    data-aos-delay={index * 150}
+                >
                     <img src={panel.image} alt={panel.alt} />
-                    <span className="category-split__cta">{panel.label}</span>
+                    <span className="category-split__cta btn-hover">{panel.label}</span>
                 </a>
             ))}
         </section>

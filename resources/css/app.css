@@ -43,6 +43,37 @@
     --lysora-ink: #2c211b;
     --lysora-brown: #2a1b14;
     --lysora-muted: rgba(246, 240, 232, 0.72);
+    --lysora-accent: #d35a55;
+}
+
+.btn-hover {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.btn-hover.btn-hover:hover,
+.btn-hover.btn-hover:focus-visible,
+a:hover > .btn-hover.btn-hover,
+a:focus-visible > .btn-hover.btn-hover {
+    background-color: var(--lysora-accent);
+    background-image: none !important;
+    color: #f8f3e9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn-hover {
+        transition: none;
+    }
+}
+
+[data-aos='fade-up'][data-aos='fade-up'] {
+    transform: translate3d(0, 36px, 0);
+}
+
+[data-aos='fade-up'][data-aos='fade-up'].aos-animate {
+    transform: translate3d(0, 0, 0);
 }
 
 .storefront {
@@ -98,6 +129,12 @@
     align-items: center;
     justify-content: flex-end;
     gap: 18px;
+}
+
+.storefront-header__actions .storefront-icon,
+.storefront-header__actions .storefront-icon-btn {
+    width: 22px;
+    height: 22px;
 }
 
 .storefront-header__login,
@@ -163,19 +200,12 @@
 .storefront-icon-btn:focus-visible,
 .storefront-drawer__link:hover,
 .storefront-drawer__link:focus-visible {
-    color: #d35a55;
+    color: var(--lysora-accent);
 }
 
 .storefront-nav__link--sale,
 .storefront-drawer__link--sale {
-    color: #d35a55;
-}
-
-.storefront-nav__link--sale:hover,
-.storefront-nav__link--sale:focus-visible,
-.storefront-drawer__link--sale:hover,
-.storefront-drawer__link--sale:focus-visible {
-    color: #f0a39c;
+    color: #fff;
 }
 
 .storefront-drawer,
@@ -422,21 +452,47 @@
     object-position: center;
 }
 
+.product-slider__card::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    height: 50%;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 100%);
+    transition: opacity 0.3s ease;
+}
+
+.product-slider__card:hover::after,
+.product-slider__card:focus-within::after {
+    opacity: 0;
+}
+
 .product-slider__meta {
     position: absolute;
     right: 20px;
     bottom: 19px;
     left: 20px;
+    z-index: 2;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 16px;
+    color: #fff;
     font-family: 'Josefin Sans', sans-serif;
     font-size: 18px;
     font-weight: 400;
     letter-spacing: 0.02em;
     line-height: 1;
     text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.product-slider__card:hover .product-slider__meta,
+.product-slider__card:focus-within .product-slider__meta {
+    color: #917a68;
 }
 
 .product-slider__meta h2,
@@ -450,35 +506,6 @@
 .product-slider__meta p {
     flex: 0 0 auto;
     text-transform: none;
-}
-
-.product-slider__card--handbag .product-slider__meta {
-    color: #7d6750;
-}
-
-.product-slider__card--dress .product-slider__meta,
-.product-slider__card--earrings .product-slider__meta {
-    color: #f3eadc;
-}
-
-.product-slider__card--heels .product-slider__meta {
-    color: #6e5d4b;
-}
-
-.product-slider__card--sunglasses .product-slider__meta {
-    color: #e5dfd5;
-}
-
-.product-slider__card--cuff .product-slider__meta {
-    color: #8b7465;
-}
-
-.product-slider__card--active .product-slider__meta {
-    color: #f6f6f4;
-}
-
-.product-slider__card--gown .product-slider__meta {
-    color: #d9cfc2;
 }
 
 .product-slider__nav {
@@ -497,6 +524,13 @@
     color: #6c6054;
     cursor: pointer;
     transform: translateY(-50%);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.product-slider__nav:hover,
+.product-slider__nav:focus-visible {
+    background: #917a68;
+    color: #fef3e1;
 }
 
 .product-slider__prev {
@@ -606,7 +640,7 @@
     right: 0;
     bottom: 3.3%;
     left: 0;
-    color: #917a68;
+    color: #fff;
     font-family: 'Josefin Sans', sans-serif;
     font-size: 3.15cqh;
     font-weight: 400;
@@ -615,10 +649,12 @@
     text-align: center;
     text-transform: uppercase;
     text-indent: 0.16em;
+    transition: color 0.3s ease;
 }
 
-.category-grid__tile--light .category-grid__label {
-    color: #f3eadc;
+.category-grid__tile:hover .category-grid__label,
+.category-grid__tile:focus-visible .category-grid__label {
+    color: #917a68;
 }
 
 .iconic-banner {
@@ -909,6 +945,14 @@
     line-height: 1;
     text-decoration: none;
     text-transform: none;
+    transition: color 0.3s ease;
+}
+
+.storefront-footer__links a:hover,
+.storefront-footer__links a:focus-visible,
+.storefront-footer__base a:hover,
+.storefront-footer__base a:focus-visible {
+    color: var(--lysora-accent);
 }
 
 .storefront-footer__stay p {
@@ -970,23 +1014,36 @@
 .storefront-footer__social {
     display: flex;
     align-items: center;
-    gap: 2.26cqw;
+    gap: 0.7cqw;
     margin-top: 3.75cqw;
 }
 
 .storefront-footer__social a {
-    display: flex;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4cqw;
+    height: 2.4cqw;
+    border-radius: 50%;
     color: #f4f4f4;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.storefront-footer__social a:hover,
+.storefront-footer__social a:focus-visible {
+    background-color: var(--lysora-accent);
+    color: #fff;
 }
 
 .storefront-footer__social svg {
     display: block;
-    width: 1.458cqw;
-    height: 1.458cqw;
+    width: 1.25cqw;
+    height: 1.25cqw;
 }
 
 .storefront-footer__social a:first-child svg {
-    width: 1.05cqw;
+    width: 0.85cqw;
+    height: 1.25cqw;
 }
 
 .storefront-footer__base {
@@ -1109,17 +1166,24 @@
         font-size: 16px;
     }
 
+    .storefront-footer__social a {
+        width: 36px;
+        height: 36px;
+    }
+
     .storefront-footer__social svg,
     .storefront-footer__social a:first-child svg {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
     }
 
     .storefront-footer__social a:first-child svg {
-        width: 14px;
+        width: 12px;
+        height: 18px;
     }
 
     .storefront-footer__social {
+        gap: 8px;
         margin-top: 22px;
     }
 

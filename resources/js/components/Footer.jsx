@@ -1,4 +1,5 @@
 import { Link } from '@inertiajs/react';
+import { FaFacebookF, FaInstagram } from 'react-icons/fa';
 
 const shopLinks = [
     { label: 'New Arrivals', href: '/#new' },
@@ -81,19 +82,10 @@ export default function Footer() {
                     </form>
                     <div className="storefront-footer__social">
                         <a href="/#facebook" aria-label="Facebook">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path
-                                    fill="currentColor"
-                                    d="M14.2 8.2h2.3V5h-2.3c-2.6 0-4.3 1.7-4.3 4.4v1.7H7.5v3.2h2.4V21h3.3v-6.7h2.5l.5-3.2h-3V9.6c0-.9.4-1.4 1-1.4Z"
-                                />
-                            </svg>
+                            <FaFacebookF aria-hidden="true" />
                         </a>
                         <a href="/#instagram" aria-label="Instagram">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <rect x="3" y="3" width="18" height="18" rx="5" fill="currentColor" />
-                                <circle cx="12" cy="12" r="4.15" fill="none" stroke="#121212" strokeWidth="1.7" />
-                                <circle cx="16.55" cy="7.45" r="1.15" fill="#121212" />
-                            </svg>
+                            <FaInstagram aria-hidden="true" />
                         </a>
                     </div>
                 </div>
