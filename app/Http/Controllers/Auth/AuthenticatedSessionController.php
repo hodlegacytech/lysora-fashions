@@ -4,26 +4,28 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class AuthenticatedSessionController extends Controller
 {
     /**
-     * Display the login view.
+     * Display the customer login view.
      */
-    public function create(): View
+    public function create(Request $request): Response
     {
-        return view('auth.login');
+        return Inertia::render('Auth/Login', [
+            'status' => $request->session()->get('status'),
+        ]);
     }
 
     /**
-     * Handle an incoming authentication request.
+     * Handle an incoming customer authentication request.
      */
-    public function store(LoginRequest $request): RedirectResponse|JsonResponse
+    public function store(LoginRequest $request): RedirectResponse
     {
         $request->authenticate();
 
@@ -31,14 +33,7 @@ class AuthenticatedSessionController extends Controller
 
         $redirect = $request->user()?->hasRole(config('roles.admin'))
             ? route('admin.dashboard', absolute: false)
-            : route('dashboard', absolute: false);
-
-        if ($request->expectsJson() || $request->ajax()) {
-            return response()->json([
-                'message' => 'Signed in successfully.',
-                'redirect' => $redirect,
-            ]);
-        }
+            : route('home', absolute: false);
 
         return redirect()->intended($redirect);
     }
@@ -48,12 +43,14 @@ class AuthenticatedSessionController extends Controller
      */
     public function destroy(Request $request): RedirectResponse
     {
+        $wasAdmin = $request->user()?->hasRole(config('roles.admin'));
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect()->route($wasAdmin ? 'admin.login' : 'home');
     }
 }

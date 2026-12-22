@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { useEffect, useState } from 'react';
 import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from './icons';
 
@@ -12,8 +12,14 @@ const navItems = [
 ];
 
 export default function Header() {
+    const { auth } = usePage().props;
     const [menuOpen, setMenuOpen] = useState(false);
     const [searchOpen, setSearchOpen] = useState(false);
+
+    const logout = () => {
+        setMenuOpen(false);
+        router.post('/logout');
+    };
 
     useEffect(() => {
         document.body.style.overflow = menuOpen || searchOpen ? 'hidden' : '';
@@ -50,9 +56,15 @@ export default function Header() {
                 </Link>
 
                 <div className="storefront-header__actions">
-                    <a href="/login" className="storefront-header__login">
-                        Login
-                    </a>
+                    {auth?.user ? (
+                        <button type="button" className="storefront-header__login" onClick={logout}>
+                            Logout
+                        </button>
+                    ) : (
+                        <Link href="/login" className="storefront-header__login">
+                            Login
+                        </Link>
+                    )}
                     <button
                         type="button"
                         className="storefront-icon-btn"
@@ -95,9 +107,15 @@ export default function Header() {
                                 {item.label}
                             </a>
                         ))}
-                        <a href="/login" className="storefront-drawer__link" onClick={() => setMenuOpen(false)}>
-                            Login
-                        </a>
+                        {auth?.user ? (
+                            <button type="button" className="storefront-drawer__link" onClick={logout}>
+                                Logout
+                            </button>
+                        ) : (
+                            <Link href="/login" className="storefront-drawer__link" onClick={() => setMenuOpen(false)}>
+                                Login
+                            </Link>
+                        )}
                     </nav>
                 </div>
             )}

@@ -159,6 +159,14 @@ a:focus-visible > .btn-hover.btn-hover {
     letter-spacing: 0.22em;
 }
 
+button.storefront-header__login,
+button.storefront-drawer__link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
 .storefront-icon,
 .storefront-icon-btn {
     width: 18px;
@@ -253,6 +261,14 @@ a:focus-visible > .btn-hover.btn-hover {
     font-size: 16px;
     letter-spacing: 0.08em;
     outline: none;
+    box-shadow: none;
+}
+
+.storefront-search__form input:focus,
+.storefront-search__form input:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
 }
 
 .hero-slider {
@@ -1301,5 +1317,228 @@ a:focus-visible > .btn-hover.btn-hover {
     .elegance-split__handle {
         margin-top: 28px;
         font-size: 12px;
+    }
+}
+
+.storefront--auth {
+    background: #f8f3e9;
+    color: var(--lysora-ink);
+}
+
+.storefront--auth .storefront-header {
+    position: relative;
+    padding-bottom: 28px;
+    background: #1c130f;
+}
+
+.storefront-auth {
+    display: flex;
+    justify-content: center;
+    padding: 72px 24px 96px;
+}
+
+.storefront-auth__card {
+    width: min(440px, 100%);
+}
+
+.storefront-auth__eyebrow {
+    margin: 0 0 12px;
+    color: #917a68;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+.storefront-auth__card h1 {
+    margin: 0;
+    color: var(--lysora-ink);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.storefront-auth__copy,
+.storefront-auth__switch {
+    margin: 16px 0 0;
+    color: #6f6258;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+.storefront-auth__status {
+    margin: 22px 0 0;
+    color: #3f6b4a;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.storefront-auth__form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 32px;
+}
+
+.storefront-auth__form label {
+    margin: 0 0 8px;
+    color: var(--lysora-ink);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.storefront-auth__form input[type='text'],
+.storefront-auth__form input[type='email'],
+.storefront-auth__form input[type='password'] {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    margin-bottom: 18px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    background: #eae6e0;
+    color: #2c211b;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.storefront-auth__form input:focus {
+    border-color: var(--lysora-accent);
+    background: #fff;
+}
+
+.storefront-auth__password {
+    position: relative;
+}
+
+.storefront-auth__password input {
+    padding-right: 72px;
+}
+
+.storefront-auth__password button {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 48px;
+    padding: 0 16px;
+    border: 0;
+    background: transparent;
+    color: #917a68;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.storefront-auth__password button:hover,
+.storefront-auth__password button:focus-visible {
+    color: var(--lysora-accent);
+}
+
+.storefront-auth__error {
+    margin: -10px 0 16px;
+    color: #b42318;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.storefront-auth__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 4px 0 24px;
+}
+
+.storefront-auth__check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    letter-spacing: 0.08em;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.storefront-auth__check input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--lysora-accent);
+}
+
+.storefront-auth__row a,
+.storefront-auth__switch a {
+    color: var(--lysora-ink);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.storefront-auth__row a:hover,
+.storefront-auth__row a:focus-visible,
+.storefront-auth__switch a:hover,
+.storefront-auth__switch a:focus-visible {
+    color: var(--lysora-accent);
+}
+
+.storefront-auth__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 48px;
+    border: 0;
+    background: var(--lysora-brown);
+    color: #f8f3e9;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.storefront-auth__submit:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+.storefront-auth__switch {
+    margin-top: 22px;
+}
+
+@media (max-width: 900px) {
+    .storefront--auth .storefront-header {
+        padding-bottom: 22px;
+    }
+
+    .storefront-auth {
+        padding: 48px 20px 72px;
+    }
+
+    .storefront-auth__card h1 {
+        font-size: 32px;
+    }
+
+    .storefront-auth__row {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }

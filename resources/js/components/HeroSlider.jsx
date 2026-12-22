@@ -1,5 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import heroBg from '../assets/images/hero-bg.png';
+import heroBg2 from '../assets/images/hero-bg-2.jpg';
+import heroBg3 from '../assets/images/hero-bg-3.jpg';
+import heroBg4 from '../assets/images/hero-bg-4.jpg';
+import heroBg5 from '../assets/images/hero-bg-5.jpg';
 
 const HANDLE_RATIO = 134 / 1080;
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -51,12 +55,24 @@ function layoutHeroImages(slider) {
             return;
         }
 
-        const handleY = image.naturalHeight * HANDLE_RATIO;
-        const scale = Math.max(
+        const coverScale = Math.max(
             frame.width / image.naturalWidth,
             frame.height / image.naturalHeight,
-            targetHandleY / handleY,
         );
+
+        if (image.dataset.layout !== 'handbag') {
+            const renderedWidth = image.naturalWidth * coverScale;
+            const renderedHeight = image.naturalHeight * coverScale;
+
+            image.style.width = `${renderedWidth}px`;
+            image.style.height = `${renderedHeight}px`;
+            image.style.left = `${(frame.width - renderedWidth) / 2}px`;
+            image.style.top = `${(frame.height - renderedHeight) / 2}px`;
+            return;
+        }
+
+        const handleY = image.naturalHeight * HANDLE_RATIO;
+        const scale = Math.max(coverScale, targetHandleY / handleY);
         const renderedWidth = image.naturalWidth * scale;
         const renderedHeight = image.naturalHeight * scale;
         let top = targetHandleY - handleY * scale;
@@ -79,30 +95,31 @@ function layoutHeroImages(slider) {
 const slides = [
     {
         image: heroBg,
+        layout: 'handbag',
         caption: 'Carry the extraordinary',
         cta: 'Shop Handbags',
         href: '/#shop',
     },
     {
-        image: heroBg,
+        image: heroBg2,
         caption: 'Carry the extraordinary',
         cta: 'Shop Handbags',
         href: '/#shop',
     },
     {
-        image: heroBg,
+        image: heroBg3,
         caption: 'Carry the extraordinary',
         cta: 'Shop Handbags',
         href: '/#shop',
     },
     {
-        image: heroBg,
+        image: heroBg4,
         caption: 'Carry the extraordinary',
         cta: 'Shop Handbags',
         href: '/#shop',
     },
     {
-        image: heroBg,
+        image: heroBg5,
         caption: 'Carry the extraordinary',
         cta: 'Shop Handbags',
         href: '/#shop',
@@ -169,7 +186,12 @@ export default function HeroSlider() {
                     className={`hero-slider__slide${index === activeIndex ? ' is-active' : ''}`}
                     aria-hidden={index !== activeIndex}
                 >
-                    <img src={slide.image} alt="" className="hero-slider__image" />
+                    <img
+                        src={slide.image}
+                        alt=""
+                        className="hero-slider__image"
+                        data-layout={slide.layout}
+                    />
                     <div className="hero-slider__shade" aria-hidden="true" />
                     <div className="hero-slider__content">
                         <p className="hero-slider__caption">{slide.caption}</p>

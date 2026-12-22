@@ -6,7 +6,7 @@
 
     <div class="portal-alert" id="portal-alert" hidden></div>
 
-    <form id="portal-login-form" method="POST" action="{{ route('login') }}" novalidate>
+    <form id="portal-login-form" method="POST" action="{{ route('admin.login') }}" novalidate>
         @csrf
 
         <div class="portal-field">

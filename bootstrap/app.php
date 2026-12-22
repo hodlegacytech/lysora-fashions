@@ -18,6 +18,19 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\HandleInertiaRequests::class,
         ]);
+
+        $middleware->redirectGuestsTo(function (\Illuminate\Http\Request $request) {
+            if ($request->is('admin') || $request->is('admin/*')) {
+                return route('admin.login');
+            }
+
+            return route('login');
+        });
+        $middleware->redirectUsersTo(function (\Illuminate\Http\Request $request) {
+            return $request->user()?->hasRole(config('roles.admin'))
+                ? route('admin.dashboard')
+                : route('home');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
