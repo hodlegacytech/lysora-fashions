@@ -1,0 +1,35 @@
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import react from '@vitejs/plugin-react';
+import inertia from '@inertiajs/vite';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+                'resources/js/app.jsx',
+            ],
+            refresh: [
+                'resources/views/**',
+                'routes/**',
+                'app/View/Components/**',
+            ],
+        }),
+        react(),
+        inertia({
+            ssr: 'resources/js/app.jsx',
+        }),
+    ],
+    server: {
+        host: 'localhost',
+        strictPort: false,
+        hmr: {
+            host: 'localhost',
+        },
+        watch: {
+            ignored: ['**/storage/framework/views/**', '**/vendor/**'],
+        },
+    },
+});

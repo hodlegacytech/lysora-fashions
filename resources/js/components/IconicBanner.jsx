@@ -1,0 +1,15 @@
+import iconicBanner from '../assets/images/editorial/inherently-iconic.jpg';
+
+export default function IconicBanner() {
+    return (
+        <section className="iconic-banner" aria-label="Inherently iconic">
+            <div className="iconic-banner__frame">
+                <img src={iconicBanner} alt="Woman in a beige suit seated on a gold disc" />
+                <h2 className="iconic-banner__title">Inherently Iconic.</h2>
+                <a className="iconic-banner__cta" href="/#shop">
+                    Discover More
+                </a>
+            </div>
+        </section>
+    );
+}

@@ -1,0 +1,32 @@
+import handbags from '../assets/images/categories/handbags.jpg';
+import accessories from '../assets/images/categories/accessories.jpg';
+import formalWear from '../assets/images/categories/formal-wear.jpg';
+import shoes from '../assets/images/categories/shoes.jpg';
+import jewelry from '../assets/images/categories/jewelry.jpg';
+import activewear from '../assets/images/categories/activewear.jpg';
+
+const categories = [
+    { href: '/#handbags', image: handbags, label: 'Handbags', alt: 'Cream handbag', light: false },
+    { href: '/#accessories', image: accessories, label: 'Accessories', alt: 'Patterned silk scarf', light: false },
+    { href: '/#formal-wear', image: formalWear, label: 'Formal Wear', alt: 'Formal draped dress', light: true },
+    { href: '/#shoes', image: shoes, label: 'Shoes', alt: 'Burgundy heels', light: false },
+    { href: '/#jewelry', image: jewelry, label: 'Jewelry', alt: 'Gold hoop earrings', light: false },
+    { href: '/#activewear', image: activewear, label: 'Activewear', alt: 'Activewear set', light: true },
+];
+
+export default function CategoryGrid() {
+    return (
+        <section className="category-grid" aria-label="Shop by category">
+            {categories.map((category) => (
+                <a
+                    key={category.label}
+                    className={`category-grid__tile${category.light ? ' category-grid__tile--light' : ''}`}
+                    href={category.href}
+                >
+                    <img src={category.image} alt={category.alt} />
+                    <span className="category-grid__label">{category.label}</span>
+                </a>
+            ))}
+        </section>
+    );
+}
